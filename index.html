@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find upcoming sessions and resources from the Florida Build Guild for GitHub Copilot.">
+  <title>Florida Build Guild | GitHub Copilot</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      font: 1rem/1.6 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    a { color: var(--cp-accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 4px; }
+    .wrap { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
+    .masthead, footer { background: var(--cp-bg-elevated); }
+    .masthead { border-bottom: 1px solid var(--cp-border); }
+    nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; padding-block: 12px; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+    nav a { color: var(--cp-text); }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; }
+    .brand span { color: var(--cp-accent); }
+    .hero {
+      padding-block: clamp(56px, 10vw, 112px);
+      background: radial-gradient(ellipse at 85% 15%, var(--cp-highlight), var(--cp-bg-elevated) 64%);
+      border-bottom: 1px solid var(--cp-border);
+    }
+    .eyebrow { margin: 0; font-size: .8125rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .hero .eyebrow { color: var(--cp-accent); }
+    h1 { margin: 12px 0; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.05; letter-spacing: -.05em; }
+    h2 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; }
+    h3 { margin: 12px 0 0; font-size: 1.375rem; line-height: 1.25; }
+    .lede { max-width: 40rem; margin: 16px 0 24px; font-size: 1.1875rem; color: var(--cp-text-soft); }
+    .button {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: .625rem;
+      background: var(--cp-accent);
+      color: var(--cp-accent-fg);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--cp-accent-hover); }
+    .content { display: grid; gap: 24px; padding-block: 40px 56px; }
+    .panel, .session { border: 1px solid var(--cp-border); border-radius: 16px; }
+    .panel { padding: clamp(20px, 4vw, 32px); background: var(--cp-surface); }
+    .panel p:not(.eyebrow) { max-width: 65ch; color: var(--cp-text-soft); }
+    .panel p:last-child { margin-bottom: 0; }
+    .session { margin-top: 20px; padding: 20px; background: var(--cp-bg-elevated); }
+    .session .eyebrow { display: inline-block; padding: 4px 8px; border-radius: .625rem; background: var(--cp-accent-soft); color: var(--cp-accent); }
+    footer { border-top: 1px solid var(--cp-border); padding-block: 16px; color: var(--cp-text-soft); }
+  </style>
+</head>
+<body id="top">
+  <header class="masthead">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top"><span aria-hidden="true">&#10022;</span> GitHub Copilot &middot; Florida Build Guild</a>
+      <ul>
+        <li><a href="#sessions">Sessions</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="eyebrow">GitHub Copilot &middot; Florida</p>
+        <h1 id="page-title">Florida Build Guild</h1>
+        <p class="lede">A place for Florida teams to compare how they use GitHub Copilot, share what works, and try new ways to build together.</p>
+        <a class="button" href="#sessions">Explore sessions <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+    <div class="wrap content">
+      <section id="about" class="panel" aria-labelledby="about-title">
+        <h2 id="about-title">Share what works. Learn from each other.</h2>
+        <p>Bring a workflow that saved you time, a demo in progress, or a question you haven't solved yet. Build Guild sessions are for comparing practical approaches you can take back to your team.</p>
+      </section>
+      <section id="sessions" class="panel" aria-labelledby="sessions-title">
+        <h2 id="sessions-title">Sessions &amp; notes</h2>
+        <p>Check here for upcoming sessions and public materials from past meetings.</p>
+        <article class="session">
+          <p class="eyebrow">Upcoming</p>
+          <h3>Schedule coming soon</h3>
+          <p>We'll post the first session topic, date, and joining details here once they're confirmed.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">Florida Build Guild &middot; GitHub Copilot</div>
+  </footer>
+</body>
+</html>
