@@ -3,7 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Florida Build Guild — a community for people building better with GitHub Copilot." />
+    <meta
+      name="description"
+      content="Florida Build Guild — a community for developers building better with GitHub Copilot."
+    />
     <title>Florida Build Guild | GitHub Copilot</title>
     <script>
       (() => {
@@ -39,6 +42,14 @@
         --cp-panel-strong: rgba(255, 255, 255, 0.96);
         --cp-sheen: rgba(255, 255, 255, 0.55);
         --cp-highlight: rgba(177, 31, 75, 0.12);
+        --cp-guild: #0f6cbd;
+        --cp-guild-soft: rgba(15, 108, 189, 0.1);
+        --cp-guild-card: #eaf4fc;
+        --cp-external: #6b3fa0;
+        --cp-external-soft: rgba(107, 63, 160, 0.1);
+        --cp-transparent: transparent;
+        --cp-mask: #000000;
+        --cp-shadow-soft: 0 8px 22px rgba(0, 0, 0, 0.08);
       }
       html[data-theme="dark"] {
         color-scheme: dark;
@@ -65,6 +76,14 @@
         --cp-panel-strong: rgba(41, 41, 41, 0.96);
         --cp-sheen: rgba(255, 255, 255, 0.04);
         --cp-highlight: rgba(253, 142, 161, 0.12);
+        --cp-guild: #6cb8ff;
+        --cp-guild-soft: rgba(108, 184, 255, 0.16);
+        --cp-guild-card: #1d3548;
+        --cp-external: #d3b0ff;
+        --cp-external-soft: rgba(211, 176, 255, 0.16);
+        --cp-transparent: transparent;
+        --cp-mask: #000000;
+        --cp-shadow-soft: 0 8px 22px rgba(0, 0, 0, 0.08);
       }
 
       * { box-sizing: border-box; }
@@ -77,9 +96,10 @@
         line-height: 1.5;
       }
       a { color: inherit; text-decoration: none; }
-      a:focus-visible, button:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 4px; }
-      button { font: inherit; cursor: pointer; }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
       .shell { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+
       .topline {
         border-bottom: 1px solid var(--cp-border);
         background: var(--cp-surface);
@@ -89,12 +109,14 @@
         text-transform: uppercase;
       }
       .topline-inner { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
-      .topline strong { color: var(--cp-accent); }
+      .topline strong { color: var(--cp-link); }
+
       header {
         position: relative;
         overflow: hidden;
         min-height: 570px;
-        background: linear-gradient(115deg, var(--cp-surface) 0%, var(--cp-surface-soft) 52%, var(--cp-accent-soft) 100%);
+        background:
+          linear-gradient(115deg, var(--cp-surface) 0%, var(--cp-surface-soft) 52%, var(--cp-accent-soft) 100%);
         border-bottom: 1px solid var(--cp-border);
       }
       header::before {
@@ -102,184 +124,203 @@
         position: absolute;
         inset: 0;
         opacity: 0.35;
-        background-image: linear-gradient(var(--cp-border) 1px, transparent 1px), linear-gradient(90deg, var(--cp-border) 1px, transparent 1px);
+        background-image: linear-gradient(var(--cp-border) 1px, var(--cp-transparent) 1px), linear-gradient(90deg, var(--cp-border) 1px, var(--cp-transparent) 1px);
         background-size: 48px 48px;
-        mask-image: linear-gradient(90deg, black, transparent 75%);
+        mask-image: linear-gradient(90deg, var(--cp-mask), var(--cp-transparent) 75%);
       }
       .nav { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
       .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.03em; }
       .brand-mark {
-        display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--cp-accent);
-        border-radius: 10px; color: var(--cp-accent); background: var(--cp-accent-soft); font-size: 1.25rem;
+        display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--cp-link);
+        border-radius: 10px; color: var(--cp-link); background: var(--cp-accent-soft); font-size: 1.25rem;
       }
       .brand span { font-size: 1.05rem; }
       .brand small { display: block; color: var(--cp-text-muted); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.64rem; }
       .nav-actions { display: flex; align-items: center; gap: 10px; }
       .nav-link { color: var(--cp-text-muted); font-size: 0.9rem; }
-      .nav-link:hover { color: var(--cp-accent); }
-      .icon-button, .primary-button {
+      .nav-link:hover { color: var(--cp-link); }
+      .icon-button, .primary-button, .ghost-button, .filter {
         border: 1px solid var(--cp-border); border-radius: 0.625rem; background: var(--cp-surface); color: var(--cp-text);
         transition: 160ms ease;
       }
       .icon-button { width: 38px; height: 38px; font-size: 1rem; }
-      .icon-button:hover { border-color: var(--cp-accent); color: var(--cp-accent); }
-      .primary-button { border-color: var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); font-weight: 700; padding: 11px 16px; }
-      .primary-button:hover { background: var(--cp-accent-hover); border-color: var(--cp-accent-hover); }
+      .icon-button:hover, .ghost-button:hover, .filter:hover { border-color: var(--cp-link); color: var(--cp-link); }
+      .primary-button { border-color: var(--cp-link); background: var(--cp-link); color: var(--cp-accent-fg); font-weight: 700; padding: 11px 16px; }
+      .primary-button:hover { background: var(--cp-link); border-color: var(--cp-link); }
+      .ghost-button { padding: 10px 14px; font-weight: 700; }
+
       .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(340px, 0.96fr); align-items: center; gap: 48px; padding: 52px 0 80px; }
-      .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--cp-accent); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-      .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--cp-accent); }
+      .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--cp-link); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+      .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--cp-link); }
       h1 { max-width: 700px; margin: 16px 0 18px; font-size: clamp(4.3rem, 10vw, 8.6rem); line-height: 0.82; letter-spacing: -0.09em; text-transform: uppercase; }
-      h1 span { display: block; color: var(--cp-accent); }
+      h1 span { display: block; color: var(--cp-link); }
       .hero-copy { max-width: 550px; color: var(--cp-text-muted); font-size: 1.15rem; }
       .hero-copy strong { color: var(--cp-text); }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
       .speaker-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
       .speaker { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 9px; min-width: 150px; }
       .speaker-avatar {
-        display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--cp-accent);
-        border-radius: 50%; background: var(--cp-accent-soft); color: var(--cp-accent); font-size: 0.78rem; font-weight: 800; overflow: hidden;
+        display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--cp-link);
+        border-radius: 50%; background: var(--cp-accent-soft); color: var(--cp-link); font-size: 0.78rem; font-weight: 800; overflow: hidden;
       }
       .speaker-avatar img { width: 100%; height: 100%; object-fit: cover; }
       .speaker-name { display: block; color: var(--cp-text); font-size: 0.82rem; font-weight: 800; line-height: 1.15; }
       .speaker-title { display: block; margin-top: 3px; color: var(--cp-text-muted); font-size: 0.68rem; line-height: 1.2; }
+      .speaker-company { display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--cp-text-soft); font-size: 0.62rem; line-height: 1; }
+      .microsoft-mark { display: grid; grid-template-columns: repeat(2, 4px); gap: 1px; width: 9px; height: 9px; }
+      .microsoft-mark i { display: block; width: 4px; height: 4px; background: var(--cp-link); }
       .hero-art { position: relative; min-height: 420px; display: grid; place-items: center; }
-      .flyer-frame { width: min(100%, 390px); padding: 10px; border: 1px solid var(--cp-accent); border-radius: 16px; background: var(--cp-panel); box-shadow: var(--cp-shadow); transform: rotate(2deg); }
-      .flyer { display: flex; flex-direction: column; justify-content: space-between; min-height: 390px; padding: 32px; border-radius: 10px; background: var(--cp-accent-soft); }
-      .flyer-mark { color: var(--cp-accent); font-size: 2rem; }
-      .flyer h2 { margin: 12px 0; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 0.9; letter-spacing: -0.07em; text-transform: uppercase; }
-      .flyer h2 span { display: block; color: var(--cp-accent); }
-      .flyer p { margin: 0; color: var(--cp-text-muted); }
+      .flyer-frame { width: min(100%, 390px); padding: 10px; border: 1px solid var(--cp-link); border-radius: 16px; background: var(--cp-panel); box-shadow: var(--cp-shadow); transform: rotate(2deg); backdrop-filter: blur(8px); }
+      .flyer-frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
       .section { padding: 78px 0; }
       .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
       .section-heading h2 { margin: 5px 0 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -0.06em; }
       .section-heading p { max-width: 430px; margin: 0; color: var(--cp-text-muted); }
+      .agenda-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 52px; }
+      .agenda-item { display: flex; gap: 14px; align-items: center; padding: 18px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); box-shadow: var(--cp-shadow); }
+      .agenda-icon { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border: 1px solid var(--cp-link); border-radius: 10px; color: var(--cp-link); font-size: 1.35rem; }
+      .agenda-item strong { display: block; font-size: 1.05rem; } .agenda-item span { color: var(--cp-text-muted); font-size: 0.86rem; }
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+      .filter { padding: 8px 12px; color: var(--cp-text-muted); font-size: 0.84rem; }
+      .filter.active { border-color: var(--cp-link); background: var(--cp-accent-soft); color: var(--cp-link); font-weight: 800; }
+      .search { width: min(100%, 280px); padding: 10px 13px; border: 1px solid var(--cp-border); border-radius: 0.625rem; background: var(--cp-surface); color: var(--cp-text); outline: none; }
+      .search:focus { border-color: var(--cp-link); box-shadow: 0 0 0 3px var(--cp-accent-soft); }
       .session-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .session-card { display: flex; flex-direction: column; min-height: 300px; border: 1px solid var(--cp-accent); border-radius: 16px; background: var(--cp-surface); overflow: hidden; box-shadow: var(--cp-shadow); }
-      .card-origin { display: flex; align-items: center; gap: 8px; margin: 0; padding: 9px 18px; border-bottom: 1px solid var(--cp-border); background: var(--cp-accent-soft); color: var(--cp-accent); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
-      .origin-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 3px; background: var(--cp-accent); }
+      .session-card { display: flex; flex-direction: column; min-height: 280px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); overflow: hidden; box-shadow: var(--cp-shadow); }
+      .session-card[hidden] { display: none; }
       .session-top { display: flex; justify-content: space-between; align-items: start; padding: 18px 18px 12px; border-bottom: 1px solid var(--cp-border); }
-      .date-block { color: var(--cp-accent); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.72rem; }
+      .date-block { color: var(--cp-link); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.72rem; }
       .date-block b { display: block; margin-top: 2px; color: var(--cp-text); font-size: 1.5rem; letter-spacing: -0.05em; }
-      .tag { padding: 5px 8px; border-radius: 999px; background: var(--cp-accent-soft); color: var(--cp-accent); font-size: 0.68rem; font-weight: 800; text-transform: uppercase; }
-      .session-content { flex: 1; padding: 18px; }
-      .session-content h3 { margin: 0 0 8px; font-size: 1.35rem; letter-spacing: -0.035em; }
+      .tag { padding: 5px 8px; border-radius: 999px; background: var(--cp-accent-soft); color: var(--cp-link); font-size: 0.68rem; font-weight: 800; text-transform: uppercase; }
+      .session-content { flex: 1; padding: 18px; } .session-content h3 { margin: 0 0 8px; font-size: 1.35rem; letter-spacing: -0.035em; }
       .session-content p { margin: 0; color: var(--cp-text-muted); font-size: 0.92rem; }
       .session-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-top: 1px solid var(--cp-border); color: var(--cp-text-muted); font-size: 0.85rem; }
-      .callout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; align-items: center; padding: 30px; border: 1px solid var(--cp-accent); border-radius: 16px; background: var(--cp-accent-soft); margin-bottom: 46px; }
+      .session-footer a { color: var(--cp-link); font-weight: 700; }
+      .empty { display: none; padding: 30px; border: 1px dashed var(--cp-border-strong); border-radius: 16px; color: var(--cp-text-muted); text-align: center; }
+      .empty.show { display: block; }
+      .notes-panel { margin-top: 24px; padding: 24px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); }
+      .notes-panel summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; }
+      .notes-panel summary::-webkit-details-marker { display: none; }
+      .notes-panel summary::after { content: "Show notes"; flex: 0 0 auto; color: var(--cp-link); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+      .notes-panel[open] summary { margin-bottom: 18px; }
+      .notes-panel[open] summary::after { content: "Hide notes"; }
+      .notes-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.04em; }
+      .notes-panel h4 { margin: 20px 0 8px; color: var(--cp-link); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+      .notes-panel ul { margin: 0; padding-left: 22px; color: var(--cp-text-muted); }
+      .notes-panel li + li { margin-top: 10px; }
+      .notes-panel strong { color: var(--cp-text); }
+
+      .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 18px; padding: 0; list-style: none; color: var(--cp-text-muted); font-size: 0.84rem; }
+      .legend li { display: flex; align-items: center; gap: 8px; }
+      .origin-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 3px; background: var(--cp-guild); }
+      [data-origin="external"] .origin-dot { background: var(--cp-external); }
+      .legend b { color: var(--cp-text); }
+
+      .session-card[data-origin] { border-left: 4px solid var(--cp-guild); }
+      .session-card[data-origin="guild"] { min-height: 300px; border-color: var(--cp-guild); background: var(--cp-guild-card); }
+      .session-card[data-origin="external"] { border-left-color: var(--cp-external); background: var(--cp-bg-elevated); }
+      .card-origin {
+        display: flex; align-items: center; gap: 8px; margin: 0; padding: 9px 18px;
+        border-bottom: 1px solid var(--cp-border); background: var(--cp-guild-soft); color: var(--cp-guild);
+        font-size: 0.68rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+      }
+      .session-card[data-origin="external"] .card-origin { background: var(--cp-external-soft); color: var(--cp-external); }
+      .session-card[data-origin="external"] {
+        align-self: start; min-height: 220px; box-shadow: var(--cp-shadow-soft);
+      }
+      .session-card[data-origin="external"] .card-origin { padding: 7px 14px; font-size: 0.6rem; }
+      .session-card[data-origin="external"] .session-top { padding: 12px 14px 8px; }
+      .session-card[data-origin="external"] .date-block { font-size: 0.64rem; }
+      .session-card[data-origin="external"] .date-block b { font-size: 1.25rem; }
+      .session-card[data-origin="external"] .tag { padding: 4px 7px; font-size: 0.6rem; }
+      .session-card[data-origin="external"] .session-content { padding: 14px; }
+      .session-card[data-origin="external"] .session-content h3 { margin-bottom: 6px; font-size: 1.1rem; }
+      .session-card[data-origin="external"] .session-content p { font-size: 0.8rem; }
+      .session-card[data-origin="external"] .session-footer { padding: 10px 14px; font-size: 0.76rem; }
+
+      .callout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; align-items: center; padding: 30px; border: 1px solid var(--cp-link); border-radius: 16px; background: var(--cp-accent-soft); margin-bottom: 46px; }
       .callout h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1; letter-spacing: -0.06em; }
-      .callout p { margin: 0; color: var(--cp-text-muted); }
-      .callout-action { justify-self: end; text-align: right; color: var(--cp-text-muted); font-size: 0.85rem; }
+      .callout p { margin: 0; color: var(--cp-text-muted); } .callout-action { justify-self: end; text-align: right; }
+      .callout-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+      .callout-action small { display: block; margin-top: 8px; color: var(--cp-text-muted); }
       footer { padding: 28px 0; border-top: 1px solid var(--cp-border); color: var(--cp-text-muted); font-size: 0.85rem; }
-      .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
-      .footer-inner strong { color: var(--cp-text); }
+      .footer-inner { display: flex; justify-content: space-between; gap: 18px; } .footer-inner strong { color: var(--cp-text); }
       @media (max-width: 800px) {
-        .hero { grid-template-columns: 1fr; gap: 10px; padding-top: 30px; }
-        .hero-art { min-height: 300px; max-width: 530px; width: 100%; margin: 0 auto; }
-        .session-grid, .callout { grid-template-columns: 1fr; }
-        .callout-action { justify-self: start; text-align: left; }
+        .hero { grid-template-columns: 1fr; gap: 10px; padding-top: 30px; } .hero-art { min-height: 300px; max-width: 530px; width: 100%; margin: 0 auto; }
+        .session-grid, .agenda-strip { grid-template-columns: 1fr; } .callout { grid-template-columns: 1fr; } .callout-action { justify-self: start; text-align: left; } .callout-buttons { justify-content: flex-start; }
       }
       @media (max-width: 560px) {
-        .shell { width: min(100% - 28px, 1160px); }
-        .topline-inner, .nav, .section-heading, .footer-inner { align-items: flex-start; flex-direction: column; }
-        .nav { gap: 16px; }
-        .nav-actions { width: 100%; justify-content: space-between; }
-        h1 { font-size: clamp(3.8rem, 20vw, 6rem); }
+        .shell { width: min(100% - 28px, 1160px); } .topline-inner, .nav, .section-heading, .footer-inner { align-items: flex-start; flex-direction: column; }
+        .nav { gap: 16px; } .nav-actions { width: 100%; justify-content: space-between; } h1 { font-size: clamp(3.8rem, 20vw, 6rem); } .bot-card { inset: 20px 0 0 12px; }
       }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
   </head>
   <body>
     <div class="topline">
       <div class="shell topline-inner">
-        <span><strong>Florida Build Guild</strong> &middot; Community of practice</span>
-        <span>Session schedule coming soon</span>
+        <span><strong>Florida Build Guild</strong> · Community of practice</span>
+        <span>Florida community · Schedule coming soon</span>
       </div>
     </div>
     <header id="top">
       <div class="shell">
         <nav class="nav" aria-label="Primary navigation">
           <a class="brand" href="#top">
-            <span class="brand-mark" aria-hidden="true">&#10022;</span>
+            <span class="brand-mark" aria-hidden="true">✦</span>
             <span><small>GitHub Copilot</small>Florida Build Guild</span>
           </a>
           <div class="nav-actions">
             <a class="nav-link" href="#sessions">Sessions</a>
             <a class="nav-link" href="#about">About</a>
-            <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme">&#9680;</button>
+            <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle color theme">◐</button>
           </div>
         </nav>
         <div class="hero">
           <div>
             <div class="eyebrow">Build better. Together.</div>
             <h1>Build<span>Guild</span></h1>
-            <p class="hero-copy">A forum for Florida developers and enthusiasts to <strong>learn, share, and build together</strong> with GitHub Copilot.</p>
-            <div class="hero-actions"><a class="primary-button" href="#sessions">Explore sessions &rarr;</a></div>
+            <p class="hero-copy">A Florida community for developers and enthusiasts to <strong>learn, share, and build together</strong> with GitHub Copilot.</p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#sessions">Explore sessions →</a>
+            </div>
             <div class="speaker-row" aria-label="Florida Build Guild speakers">
-              <div class="speaker">
-                <span class="speaker-avatar" aria-hidden="true">DB</span>
-                <span><span class="speaker-name">Derek Bruun</span><span class="speaker-title">Build Guild speaker</span></span>
-              </div>
-              <div class="speaker">
-                <span class="speaker-avatar" aria-hidden="true">AL</span>
-                <span><span class="speaker-name">Austin Libal</span><span class="speaker-title">Build Guild speaker</span></span>
-              </div>
-              <div class="speaker">
-                <span class="speaker-avatar" aria-hidden="true">SG</span>
-                <span><span class="speaker-name">Stephen Griffith</span><span class="speaker-title">Build Guild speaker</span></span>
-              </div>
+              <div class="speaker"><span class="speaker-avatar"><img src="assets/derek-brunn.jpg" alt="" /></span><span><span class="speaker-name">Derek Bruun</span><span class="speaker-title">Florida Build Guild speaker</span></span></div>
+              <div class="speaker"><span class="speaker-avatar" aria-hidden="true">AL</span><span><span class="speaker-name">Austin Libal</span><span class="speaker-title">Florida Build Guild speaker</span></span></div>
+              <div class="speaker"><span class="speaker-avatar"><img src="assets/stephen-griffith.jpg" alt="" /></span><span><span class="speaker-name">Stephen Griffith</span><span class="speaker-title">Florida Build Guild speaker</span></span></div>
             </div>
           </div>
-          <div class="hero-art">
-            <div class="flyer-frame">
-              <div class="flyer">
-                <div><span class="flyer-mark" aria-hidden="true">&#10022;</span><div class="eyebrow">GitHub Copilot &middot; Florida</div></div>
-                <h2>Build<span>Guild</span></h2>
-                <p>Learn. Share. Build together.<br />Schedule coming soon.</p>
-              </div>
-            </div>
+          <div class="hero-art" aria-label="Illustration of a friendly coding assistant">
+            <div class="flyer-frame"><img src="assets/build-guild-flyer.png" alt="GitHub Copilot Build Guild artwork featuring a friendly coding robot" /></div>
           </div>
         </div>
       </div>
     </header>
+
     <main>
-      <section class="section" id="sessions">
-        <div class="shell">
-          <div class="callout" id="about">
-            <div>
-              <div class="eyebrow">Bring your questions</div>
-              <h2>Share your wins.<br />Listen. Learn. Level up.</h2>
-              <p>Bring a tricky prompt, a clever workflow, or a "how would you solve this?" moment. The Guild is better with more voices.</p>
-            </div>
-            <div class="callout-action">For developers, architects, and curious builders.</div>
-          </div>
-          <div class="section-heading">
-            <div><div class="eyebrow">The session series</div><h2>Sessions &amp; notes</h2></div>
-            <p>Find upcoming sessions and public materials from past meetings.</p>
-          </div>
-          <div class="session-grid">
-            <article class="session-card">
-              <p class="card-origin"><span class="origin-dot" aria-hidden="true"></span>Florida Build Guild session</p>
-              <div class="session-top"><div class="date-block">Date <b>Coming soon</b></div><span class="tag">Upcoming</span></div>
-              <div class="session-content"><h3>Schedule coming soon</h3><p>We'll post the first session topic, date, and joining details here once they're confirmed.</p></div>
-              <div class="session-footer"><span>Speaker to be announced</span></div>
-            </article>
-          </div>
+      <section class="section" id="sessions"><div class="shell">
+        <div class="callout" id="about">
+          <div><div class="eyebrow">Bring your questions</div><h2>Share your wins.<br />Listen. Learn. Level up.</h2><p>The Guild is better with more voices. Bring a tricky prompt, a clever workflow, or a "how would you solve this?" moment.</p></div>
+          <div class="callout-action"><div class="callout-buttons"><a class="primary-button" href="#sessions">Explore sessions &rarr;</a><a class="ghost-button" href="mailto:?subject=Join%20us%20at%20Florida%20Build%20Guild&amp;body=Hi%2C%0D%0A%0D%0AI%27d%20love%20for%20you%20to%20join%20us%20at%20Florida%20Build%20Guild%2C%20a%20community%20for%20developers%20and%20enthusiasts%20to%20learn%2C%20share%2C%20and%20build%20together%20with%20GitHub%20Copilot.%0D%0A%0D%0ALearn%20more%20and%20find%20session%20details%3A%0D%0Ahttps%3A%2F%2Fmsftaustin.github.io%2FFLBuildGuild%2F">Invite a teammate</a></div><small>Everyone is welcome — devs, architects, and curious builders.</small></div>
         </div>
-      </section>
+        <div class="section-heading"><div><div class="eyebrow">The session series</div><h2>Sessions &amp; notes</h2></div><p>Catch up on the conversations, resources, and experiments from the Florida community.</p></div>
+        <ul class="legend" aria-label="What the session card colors mean"><li data-origin="guild"><span class="origin-dot" aria-hidden="true"></span><span><b>Florida Build Guild session</b> — hosted by the Guild</span></li><li data-origin="external"><span class="origin-dot" aria-hidden="true"></span><span><b>External event</b> — workshops, demos, and webinars hosted elsewhere</span></li></ul>
+        <div class="filters" role="toolbar" aria-label="Filter sessions"><button class="filter active" type="button" data-filter="all">All sessions</button><button class="filter" type="button" data-filter="guild">Guild sessions</button><button class="filter" type="button" data-filter="external">External events</button><button class="filter" type="button" data-filter="deep-dive">Deep dives</button><button class="filter" type="button" data-filter="showcase">Showcases</button><button class="filter" type="button" data-filter="workshop">Workshops</button><input class="search" id="session-search" type="search" placeholder="Search sessions…" aria-label="Search sessions" /></div>
+        <div class="session-grid" id="session-grid"><article class="session-card" data-origin="guild" data-type="session" data-search="florida build guild session upcoming schedule derek bruun austin libal stephen griffith">
+          <p class="card-origin"><span class="origin-dot" aria-hidden="true"></span>Florida Build Guild session</p><div class="session-top"><div class="date-block">Schedule<b>Coming soon</b></div><span class="tag">Upcoming</span></div>
+          <div class="session-content"><h3>First Florida Build Guild session</h3><p>We'll post the session topic, confirmed date, and joining details here.</p></div><div class="session-footer"><span>Derek Bruun · Austin Libal · Stephen Griffith</span></div>
+        </article></div>
+        <div class="empty" id="empty-state" role="status">No sessions match your search. Try another term or filter.</div>
+      </div></section>
     </main>
-    <footer><div class="shell footer-inner"><strong>Florida Build Guild</strong><span>Build better. Together.</span></div></footer>
+    <footer>
+      <div class="shell footer-inner"><span><strong>Florida Build Guild</strong> · GitHub Copilot community of practice</span><span>Better together. Build what's next.</span></div>
+    </footer>
     <script>
-      const themeToggle = document.getElementById("theme-toggle");
-      function updateThemeLabel() {
-        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        themeToggle.setAttribute("aria-label", `Switch to ${next} theme`);
-      }
-      themeToggle.addEventListener("click", () => {
-        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        updateThemeLabel();
-      });
-      updateThemeLabel();
+      const filters=document.querySelectorAll(".filter"),grid=document.querySelector("#session-grid"),search=document.querySelector("#session-search"),empty=document.querySelector("#empty-state");let activeFilter="all";const cards=Array.from(grid.querySelectorAll(".session-card"));
+      function renderSessions(){const term=search.value.trim().toLowerCase();let visible=0;cards.forEach(card=>{const matchesFilter=activeFilter==="all"||card.dataset.type===activeFilter||card.dataset.origin===activeFilter;const show=matchesFilter&&(!term||card.dataset.search.includes(term));card.hidden=!show;if(show)visible++});empty.classList.toggle("show",visible===0)}
+      filters.forEach(filter=>filter.addEventListener("click",()=>{activeFilter=filter.dataset.filter;filters.forEach(item=>item.classList.toggle("active",item===filter));renderSessions()}));search.addEventListener("input",renderSessions);
+      document.querySelector("#theme-toggle").addEventListener("click",()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==="dark"?"light":"dark"});
     </script>
   </body>
 </html>
